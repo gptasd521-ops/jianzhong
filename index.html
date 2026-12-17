@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f7cf6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>减重跟练</title>
+<link id="manifestLink" rel="manifest">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:#eef1f6;color:#1b1f24;padding-bottom:84px}
+.wrap{max-width:480px;margin:0 auto;padding:12px 12px 0}
+header{background:linear-gradient(135deg,#2f7cf6,#1fc8a9);color:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 8px 20px rgba(47,124,246,.25)}
+.htop{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
+.hmain{font-size:40px;font-weight:700;line-height:1.1;margin-top:6px}
+.hmain small{font-size:16px;font-weight:500;margin-left:4px;opacity:.9}
+.hsub{font-size:13px;margin-top:6px;opacity:.95}
+.card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.card-h{font-size:15px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.mini{font-size:12px;color:#7c8798;font-weight:400}
+.goals{display:flex;text-align:center}
+.goals>div{flex:1}
+.goals b{display:block;font-size:22px;color:#2f7cf6}
+.goals span{font-size:12px;color:#7c8798}
+.bar{height:8px;background:#e9eef5;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7cf6,#1fc8a9);border-radius:99px;transition:width .3s}
+.row{display:flex;gap:8px}
+.row input{flex:1}
+.btn{flex:1;border:0;background:#2f7cf6;color:#fff;padding:11px;border-radius:12px;font-size:14px;font-weight:600}
+.btn:active{opacity:.8}
+.btn.ghost{background:#eef1f6;color:#2f7cf6}
+.btn.small{padding:8px 10px;font-size:13px}
+.btn.danger{background:#ff5b5b;color:#fff}
+input,select{width:100%;padding:11px;border:1px solid #e3e8ef;border-radius:12px;font-size:15px;background:#fafbfd;color:#1b1f24}
+label{display:block;font-size:13px;color:#7c8798;margin-bottom:10px}
+label span{display:block;margin-bottom:5px}
+.timer{text-align:center;font-size:42px;font-weight:700;color:#2f7cf6;font-variant-numeric:tabular-nums;padding:6px 0 12px}
+.chk{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid #f0f3f8;font-size:15px}
+.chk:last-child{border-bottom:0}
+.chk .box{width:22px;height:22px;border-radius:7px;border:2px solid #d3dbe6;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0}
+.chk.on .box{background:#1fc8a9;border-color:#1fc8a9}
+.chk.auto{color:#98a3b3}
+.chk.auto.on{color:#1b1f24}
+.chk em{font-size:11px;color:#b6c0cd;font-style:normal;margin-left:auto}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #eef1f6;font-size:14px}
+.kv:last-of-type{border:0}
+.kv span{color:#7c8798}
+.kv b{color:#1b1f24}
+.tip{font-size:12px;color:#98a3b3;line-height:1.6;margin:10px 0 0}
+.tr-row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:12px;color:#7c8798}
+.tr-d{width:46px;flex-shrink:0}
+.tr-bar{flex:1;height:14px;background:#eef1f6;border-radius:99px;overflow:hidden}
+.tr-bar i{display:block;height:100%;background:linear-gradient(90deg,#2f7cf6,#1fc8a9);border-radius:99px}
+.tr-w{width:48px;text-align:right;color:#1b1f24;font-weight:600}
+.empty{text-align:center;color:#b6c0cd;font-size:13px;padding:16px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid #e9eef5;padding-bottom:env(safe-area-inset-bottom);z-index:9}
+.tabbar div{flex:1;text-align:center;padding:10px 0 8px;font-size:12px;color:#98a3b3}
+.tabbar div.on{color:#2f7cf6;font-weight:600}
+.tabbar b{display:block;font-size:18px;line-height:1.2}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:rgba(27,31,36,.9);color:#fff;padding:9px 18px;border-radius:99px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+.hr-box{display:flex;align-items:center;gap:12px}
+.hr-val{font-size:36px;font-weight:700;color:#ff5b5b;min-width:92px;font-variant-numeric:tabular-nums}
+.hr-val small{font-size:13px;color:#98a3b3;font-weight:400;margin-left:2px}
+.hr-info{flex:1;font-size:12px;color:#7c8798;line-height:1.5}
+.course-item{display:flex;align-items:center;justify-content:space-between;padding:12px;border:1px solid #e9eef5;border-radius:12px;margin-bottom:8px}
+.course-item:last-child{margin-bottom:0}
+.course-item.on{border-color:#2f7cf6;background:#f5f9ff}
+.course-item b{display:block;font-size:14px}
+.course-item span{font-size:12px;color:#98a3b3}
+.fig-wrap{height:150px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#f5f9ff,#eef5ff);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.fig{width:110px;height:130px;stroke:#2f7cf6;stroke-width:7;stroke-linecap:round;fill:none;transform-origin:50% 100%}
+.fig.walk{animation:bob .7s infinite alternate}
+.fig.squat{animation:squat 1.4s infinite}
+.fig.push{animation:push 1.4s infinite}
+.fig.bar{animation:bar 1.4s infinite}
+.fig.stretch{animation:stretch 2s infinite alternate}
+.fig.rest{opacity:.55}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+@keyframes squat{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(10px) scaleY(.88)}}
+@keyframes push{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+@keyframes bar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.9)}}
+@keyframes stretch{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.train-name{text-align:center;font-size:20px;font-weight:700;margin-bottom:4px}
+.train-reps{text-align:center;font-size:14px;color:#2f7cf6;font-weight:600;margin-bottom:4px}
+.train-tip{text-align:center;font-size:12px;color:#7c8798;line-height:1.5;min-height:36px}
+.train-clock{text-align:center;font-size:44px;font-weight:700;color:#1b1f24;font-variant-numeric:tabular-nums;margin:6px 0}
+.train-progress{height:8px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:8px 0 12px}
+.train-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a3d,#ff5b5b);border-radius:99px;transition:width .3s}
+.hr-inline{display:flex;justify-content:center;gap:16px;font-size:12px;color:#7c8798;margin:6px 0 8px}
+.hr-inline b{color:#ff5b5b;font-size:15px}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;color:#7c8798;margin-top:10px}
+.switch input{width:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="htop"><span id="hDate"></span><span id="hBmi"></span></div>
+  <div class="hmain"><span id="hWeight">--</span><small>kg</small></div>
+  <div class="hsub" id="hSub"></div>
+ </header>
+
+ <div id="tab-today">
+  <div class="card">
+   <div class="card-h">今日目标</div>
+   <div class="goals">
+    <div><b id="gKcal">-</b><span>千卡</span></div>
+    <div><b id="gMove">-</b><span>分钟运动</span></div>
+    <div><b id="gWater">-</b><span>杯水</span></div>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-h">饮水 <span class="mini" id="waterTxt"></span></div>
+   <div class="bar"><i id="waterBar"></i></div>
+   <div class="row">
+    <button class="btn" id="addWater">+1 杯 250ml</button>
+    <button class="btn ghost" id="delWater">−1</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-h">运动计时 <span class="mini" id="moveTxt"></span></div>
+   <div class="timer" id="timerTxt">00:00</div>
+   <div class="row">
+    <button class="btn" id="timerBtn">开始</button>
+    <button class="btn ghost" id="timerSave">记录</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-h">今日体重</div>
+   <div class="row">
+    <input type="number" id="todayWeight" step="0.1" placeholder="例如 99.5">
+    <button class="btn" id="saveWeight" style="flex:0 0 110px">记录</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="card-h">今日打卡</div>
+   <div id="checkList"></div>
+  </div>
+ </div>
+
+ <div id="tab-train" style="display:none">
+  <div class="card">
+   <div class="card-h">蓝牙心率 <span class="mini" id="hrStatus">未连接</span></div>
+   <div class="hr-box">
+    <div class="hr-val"><span id="hrVal">--</span><small>次/分</small></div>
+    <div class="hr-info" id="hrHint">连上手表后会实时显示心率；连不上也可正常跟练。</div>
+   </div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" id="hrConnect">连接蓝牙心率</button>
+    <button class="btn ghost" id="hrDisconnect">断开</button>
+   </div>
+   <div class="row" style="margin-top:8px">
+    <input type="number" id="hrManual" placeholder="手动填心率，如 120">
+    <button class="btn ghost small" id="hrManualSave" style="flex:0 0 90px">使用</button>
+   </div>
+   <p class="tip">页面通过 HTTPS 或 127.0.0.1 打开时可连蓝牙心率；手表需开启心率广播/全智能模式。18岁估算最大心率约 202，大体重初期建议约 101–141，超过 160 放慢，超过 170 停下休息。</p>
+  </div>
+
+  <div class="card">
+   <div class="card-h">选择课程 <span class="mini">低冲击 · 护膝</span></div>
+   <div id="courseList"></div>
+  </div>
+
+  <div class="card">
+   <div class="card-h">当前训练 <span class="mini" id="trainStep"></span></div>
+   <div class="fig-wrap">
+    <svg id="figSvg" class="fig walk" viewBox="0 0 100 120">
+      <circle cx="50" cy="18" r="10"/>
+      <line x1="50" y1="28" x2="50" y2="68"/>
+      <line x1="50" y1="40" x2="28" y2="58"/>
+      <line x1="50" y1="40" x2="72" y2="58"/>
+      <line x1="50" y1="68" x2="34" y2="108"/>
+      <line x1="50" y1="68" x2="66" y2="108"/>
+    </svg>
+   </div>
+   <div class="train-name" id="trainName">先选一节课</div>
+   <div class="train-reps" id="trainReps"></div>
+   <div class="train-tip" id="trainTip"></div>
+   <div class="train-clock" id="trainClock">00:00</div>
+   <div class="train-progress"><i id="trainBar"></i></div>
+   <div class="hr-inline"><span>当前心率 <b id="trainHR">--</b></span><span>安全区约 <b>101–141</b></span></div>
+   <div class="row">
+    <button class="btn" id="trainStart">开始</button>
+    <button class="btn ghost" id="trainSkip">下一个</button>
+    <button class="btn danger" id="trainStop">结束</button>
+   </div>
+   <div class="switch"><input type="checkbox" id="voiceOn" checked><label for="voiceOn" style="margin:0">语音口令播报</label></div>
+   <p class="tip">动作中出现膝盖刺痛、头晕、胸闷、明显喘不上气，立即停止。臂力棒只用低档，慢弯慢放，不憋气。</p>
+  </div>
+ </div>
+
+ <div id="tab-data" style="display:none">
+  <div class="card">
+   <div class="card-h">当前数据（随时改）</div>
+   <label><span>性别</span><select id="sex"><option value="m">男</option><option value="f">女</option></select></label>
+   <label><span>年龄</span><input type="number" id="age"></label>
+   <label><span>身高 cm</span><input type="number" id="height" step="0.1"></label>
+   <label><span>体重 kg</span><input type="number" id="weight" step="0.1"></label>
+   <label><span>腰围 cm（可选）</span><input type="number" id="waist" step="0.1"></label>
+   <button class="btn" id="saveProfile">保存并重新规划</button>
+  </div>
+  <div class="card" id="planCard"></div>
+ </div>
+
+ <div id="tab-trend" style="display:none">
+  <div class="card">
+   <div class="card-h">体重趋势 <span class="mini" id="trendMini"></span></div>
+   <div id="trendBox"></div>
+  </div>
+  <div class="card">
+   <div class="card-h">近 7 天打卡率 <span class="mini" id="rateMini"></span></div>
+   <div class="bar"><i id="rateBar"></i></div>
+   <div id="rateList"></div>
+  </div>
+  <div class="card">
+   <button class="btn ghost" id="clearAll">清空所有数据</button>
+  </div>
+ </div>
+</div>
+
+<div class="tabbar">
+ <div data-tab="today" class="on"><b>✓</b>今日</div>
+ <div data-tab="train"><b>▶</b>跟练</div>
+ <div data-tab="data"><b>≡</b>数据</div>
+ <div data-tab="trend"><b>↗</b>趋势</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const fd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>fd(new Date());
+const LS='rm_mini_v1';
+
+/* 主屏幕 manifest 内联，无需额外文件 */
+(function(){
+  const manifest={name:'减重跟练',short_name:'减重',start_url:'.',display:'standalone',background_color:'#eef1f6',theme_color:'#2f7cf6'};
+  try{
+    const blob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+    $('#manifestLink').href=URL.createObjectURL(blob);
+  }catch(e){}
+})();
+
+const MANUAL=[
+ {id:'breakfast',t:'早餐吃了蛋白（蛋/奶/豆）'},
+ {id:'lunch',t:'午餐按「菜→肉→主食」吃'},
+ {id:'dinner',t:'晚餐主食减半、没吃宵夜'},
+ {id:'nodrink',t:'零含糖饮料/奶茶'},
+ {id:'sleep',t:'睡够 7 小时'}
+];
+
+let S=load();
+function load(){
+  let s=null;
+  try{s=JSON.parse(localStorage.getItem(LS));}catch(e){}
+  if(!s||!s.profile)s={profile:{sex:'m',age:18,height:172,weight:100,waist:0},logs:{}};
+  if(!s.logs)s.logs={};
+  return s;
+}
+function save(){localStorage.setItem(LS,JSON.stringify(S));}
+function todayLog(){
+  const k=today();
+  if(!S.logs[k])S.logs[k]={weight:null,waist:null,water:0,exerciseMin:0,checks:[]};
+  const l=S.logs[k];
+  if(!Array.isArray(l.checks))l.checks=[];
+  if(typeof l.water!=='number')l.water=0;
+  if(typeof l.exerciseMin!=='number')l.exerciseMin=0;
+  return l;
+}
+function calc(){
+  const p=S.profile,h=p.height/100;
+  const bmi=p.weight/(h*h);
+  const bmr=10*p.weight+6.25*p.height-5*p.age+(p.sex==='m'?5:-161);
+  const tdee=bmr*1.35;
+  let kcal=Math.max(1600,Math.round((tdee-500)/10)*10);
+  if(bmi<24)kcal=Math.round(tdee/10)*10;
+  const ideal=24*h*h;
+  const protein=Math.round(ideal*1.4);
+  const water=Math.max(1500,Math.round(p.weight*25/50)*50);
+  const cups=Math.round(water/250);
+  const moveMin=30;
+  const stageW=Math.round(p.weight*0.95*10)/10;
+  const weeks=Math.max(1,Math.round((p.weight-stageW)/0.6));
+  return {bmi,bmr:Math.round(bmr),tdee:Math.round(tdee),kcal,ideal:Math.round(ideal*10)/10,
+          protein,water,cups,moveMin,stageW,weeks};
+}
+function autoDone(l){
+  const c=calc();
+  return {water:l.water>=c.cups, move:l.exerciseMin>=c.moveMin, weigh:!!l.weight};
+}
+function toast(msg){
+  const el=$('#toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(window._tmid);window._tmid=setTimeout(()=>el.classList.remove('show'),1800);
+}
+
+function renderToday(){
+  const l=todayLog(),c=calc(),d=new Date();
+  $('#hDate').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 周'+'日一二三四五六'[d.getDay()];
+  $('#hBmi').textContent='BMI '+c.bmi.toFixed(1);
+  $('#hWeight').textContent=(l.weight||S.profile.weight).toFixed(1);
+  $('#hSub').textContent='3个月目标 '+c.stageW+'kg · 约 '+c.weeks+' 周';
+  $('#gKcal').textContent=c.kcal;
+  $('#gMove').textContent=c.moveMin;
+  $('#gWater').textContent=c.cups;
+  $('#waterTxt').textContent=l.water+'/'+c.cups+' 杯 · '+(l.water*250)+'/'+c.water+' ml';
+  $('#waterBar').style.width=Math.min(100,l.water/c.cups*100)+'%';
+  $('#moveTxt').textContent='已记录 '+l.exerciseMin+'/'+c.moveMin+' 分钟';
+
+  let h='';
+  MANUAL.forEach(x=>{
+    const on=l.checks.includes(x.id);
+    h+='<div class="chk '+(on?'on':'')+'" data-id="'+x.id+'"><span class="box">'+(on?'✓':'')+'</span>'+x.t+'</div>';
+  });
+  const a=autoDone(l);
+  h+='<div class="chk auto '+(a.water?'on':'')+'"><span class="box">'+(a.water?'✓':'')+'</span>喝水达标<em>自动</em></div>';
+  h+='<div class="chk auto '+(a.move?'on':'')+'"><span class="box">'+(a.move?'✓':'')+'</span>运动达标<em>自动</em></div>';
+  h+='<div class="chk auto '+(a.weigh?'on':'')+'"><span class="box">'+(a.weigh?'✓':'')+'</span>称重记录<em>自动</em></div>';
+  $('#checkList').innerHTML=h;
+}
+$('#checkList').addEventListener('click',e=>{
+  const el=e.target.closest('.chk');
+  if(!el||el.classList.contains('auto'))return;
+  const l=todayLog(),id=el.dataset.id,i=l.checks.indexOf(id);
+  if(i>=0)l.checks.splice(i,1);else l.checks.push(id);
+  save();renderToday();
+});
+$('#addWater').onclick=()=>{todayLog().water++;save();renderToday();};
+$('#delWater').onclick=()=>{const l=todayLog();if(l.water>0)l.water--;save();renderToday();};
+$('#saveWeight').onclick=()=>{
+  const v=parseFloat($('#todayWeight').value);
+  if(!v||v<30||v>300){toast('请输入有效体重');return;}
+  const l=todayLog();l.weight=v;S.profile.weight=v;save();
+  $('#todayWeight').value='';
+  renderAll();toast('已记录，规划已更新');
+};
+
+let sec=0,tid=null,running=false;
+function renderTimer(){$('#timerTxt').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+pad(sec%60);}
+$('#timerBtn').onclick=()=>{
+  if(running){clearInterval(tid);running=false;$('#timerBtn').textContent='继续';save();}
+  else{running=true;$('#timerBtn').textContent='暂停';tid=setInterval(()=>{sec++;renderTimer();},1000);}
+};
+$('#timerSave').onclick=()=>{
+  if(sec<10){toast('先计时再记录');return;}
+  const l=todayLog();
+  l.exerciseMin+=Math.max(1,Math.round(sec/60));
+  sec=0;renderTimer();
+  if(running){clearInterval(tid);running=false;$('#timerBtn').textContent='开始';}
+  save();renderAll();toast('运动已记录');
+};
+
+const COURSES=[
+ {id:'c1',name:'低冲击燃脂入门',desc:'约 10 分钟 · 护膝原地',items:[
+  {name:'原地慢踏步',sec:90,reps:'热身',tip:'摆臂放松，脚掌轻落地，不跳跃',icon:'walk'},
+  {name:'椅子坐站',sec:50,reps:'8–12次',tip:'屁股向后坐，膝盖对准脚尖，不内扣',icon:'squat'},
+  {name:'休息',sec:20,rest:true,tip:'深呼吸，喝一小口水',icon:'rest'},
+  {name:'靠墙俯卧撑',sec:50,reps:'8–12次',tip:'双手扶墙，身体成直线，慢下慢起',icon:'push'},
+  {name:'休息',sec:20,rest:true,tip:'放松肩膀',icon:'rest'},
+  {name:'椅子半蹲',sec:50,reps:'8–10次',tip:'只蹲到椅子高度，膝痛就减小幅度',icon:'squat'},
+  {name:'扶墙提膝',sec:50,reps:'左右各8次',tip:'扶墙保持平衡，不要猛抬腿',icon:'walk'},
+  {name:'臂力棒慢弯',sec:50,reps:'低档 8–10次',tip:'呼气弯，慢慢放，不憋气',icon:'bar'},
+  {name:'休息',sec:20,rest:true,tip:'甩甩手，调整呼吸',icon:'rest'},
+  {name:'原地慢走放松',sec:90,reps:'整理',tip:'让心率慢慢降下来',icon:'walk'},
+  {name:'站姿拉伸',sec:60,reps:'拉伸',tip:'小腿、大腿前侧、肩背轻柔拉伸',icon:'stretch'}
+ ]},
+ {id:'c2',name:'下肢稳定 + 臂力棒',desc:'约 12 分钟 · 力量为主',items:[
+  {name:'原地踏步热身',sec:60,reps:'热身',tip:'轻摆臂，呼吸均匀',icon:'walk'},
+  {name:'靠墙静蹲',sec:35,reps:'20–40秒',tip:'膝盖不超脚尖太多，角度可浅一些',icon:'squat'},
+  {name:'休息',sec:20,rest:true,tip:'站起慢走两步',icon:'rest'},
+  {name:'椅子坐站',sec:50,reps:'10次',tip:'慢下慢起，不要用惯性',icon:'squat'},
+  {name:'臀桥（垫上/床上）',sec:50,reps:'10–12次',tip:'顶起停1秒，腰部不硬顶',icon:'stretch'},
+  {name:'休息',sec:20,rest:true,tip:'放松',icon:'rest'},
+  {name:'臂力棒慢弯',sec:50,reps:'8–10次 ×2组',tip:'低档，动作可控，手腕不痛',icon:'bar'},
+  {name:'休息',sec:20,rest:true,tip:'放松前臂',icon:'rest'},
+  {name:'靠墙俯卧撑',sec:50,reps:'10次',tip:'身体一条线，不塌腰',icon:'push'},
+  {name:'原地慢走',sec:90,reps:'放松',tip:'慢慢走，降心率',icon:'walk'},
+  {name:'拉伸',sec:60,reps:'拉伸',tip:'大腿、小腿、肩背',icon:'stretch'}
+ ]},
+ {id:'c3',name:'全身循环燃脂',desc:'约 15 分钟 · 循环两轮',items:[
+  {name:'原地慢踏步',sec:60,reps:'热身',tip:'不跳，脚轻',icon:'walk'},
+  {name:'椅子坐站',sec:45,reps:'10次',tip:'膝盖对准脚尖',icon:'squat'},
+  {name:'靠墙俯卧撑',sec:45,reps:'10次',tip:'慢下慢起',icon:'push'},
+  {name:'扶墙提膝',sec:45,reps:'左右各8次',tip:'不要猛甩',icon:'walk'},
+  {name:'休息',sec:20,rest:true,tip:'呼吸',icon:'rest'},
+  {name:'椅子半蹲',sec:45,reps:'10次',tip:'幅度浅一点',icon:'squat'},
+  {name:'臂力棒慢弯',sec:45,reps:'8次',tip:'低档慢做',icon:'bar'},
+  {name:'站姿收腹',sec:40,reps:'20秒×2',tip:'肚子轻收，不憋气',icon:'stretch'},
+  {name:'休息',sec:20,rest:true,tip:'喝口水',icon:'rest'},
+  {name:'原地慢走',sec:60,reps:'放松',tip:'降心率',icon:'walk'},
+  {name:'拉伸',sec:50,reps:'拉伸',tip:'轻柔拉伸',icon:'stretch'}
+ ]},
+ {id:'c4',name:'无器械循环·安全改编',desc:'单轮约 8 分钟 · 最多 2 轮',items:[
+  {name:'原地慢踏步',sec:60,reps:'热身 60秒',tip:'脚轻落地，摆臂放松，不跳跃',icon:'walk'},
+  {name:'靠墙俯卧撑',sec:50,reps:'8–12次',tip:'替代标准俯卧撑；身体成直线，慢下慢起，手腕不痛',icon:'push'},
+  {name:'椅子坐站',sec:50,reps:'8–12次',tip:'替代深蹲；屁股向后坐，膝盖对准脚尖，不内扣',icon:'squat'},
+  {name:'扶墙提膝',sec:50,reps:'左右各8次',tip:'替代登山跑；扶稳慢抬，不跑不跳，保护膝踝',icon:'walk'},
+  {name:'休息',sec:25,rest:true,tip:'深呼吸，喘匀再继续',icon:'rest'},
+  {name:'跪姿平板支撑',sec:35,reps:'20–35秒',tip:'替代1分钟平板；腰背平直不塌腰，撑不住就停',icon:'stretch'},
+  {name:'臀桥',sec:50,reps:'10–12次',tip:'替代直腿抬腿；顶起停1秒，腰部不硬顶',icon:'stretch'},
+  {name:'休息',sec:30,rest:true,tip:'第一轮结束；呼吸平稳可再做第2轮，最多2轮',icon:'rest'},
+  {name:'原地慢走 + 拉伸',sec:90,reps:'整理放松',tip:'慢慢降心率，拉伸小腿和大腿，别立刻坐下',icon:'stretch'}
+ ]}
+];
+
+let curCourse=null,curIdx=0,remain=0,trainRunning=false,trainTid=null,totalElapsed=0,lastHRWarn=0;
+
+function renderCourseList(){
+  $('#courseList').innerHTML=COURSES.map(c=>
+    '<div class="course-item '+(curCourse&&curCourse.id===c.id?'on':'')+'" data-id="'+c.id+'">'+
+      '<div><b>'+c.name+'</b><span>'+c.desc+'</span></div>'+
+      '<button class="btn small" style="flex:0 0 72px">'+(curCourse&&curCourse.id===c.id?'进行中':'开始')+'</button>'+
+    '</div>'
+  ).join('');
+}
+$('#courseList').addEventListener('click',e=>{
+  const el=e.target.closest('.course-item');
+  if(!el)return;
+  const c=COURSES.find(x=>x.id===el.dataset.id);
+  if(!c)return;
+  startCourse(c);
+});
+
+function figClass(icon){
+  return ['walk','squat','push','bar','stretch','rest'].includes(icon)?icon:'walk';
+}
+function speak(text){
+  if(!$('#voiceOn').checked||!window.speechSynthesis)return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN';u.rate=1;u.pitch=1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function loadStep(){
+  if(!curCourse)return;
+  const it=curCourse.items[curIdx];
+  if(!it){finishTrain();return;}
+  remain=it.sec;
+  $('#trainStep').textContent=(curIdx+1)+'/'+curCourse.items.length;
+  $('#trainName').textContent=it.name;
+  $('#trainReps').textContent=it.reps||'';
+  $('#trainTip').textContent=it.tip||'';
+  $('#figSvg').setAttribute('class','fig '+figClass(it.icon));
+  renderTrainClock();
+  if(it.rest){speak('休息 '+it.sec+' 秒');}
+  else{speak(it.name+(it.reps?'，'+it.reps:''));}
+}
+function renderTrainClock(){
+  const it=curCourse&&curCourse.items[curIdx];
+  const total=it?it.sec:0;
+  $('#trainClock').textContent=String(Math.floor(Math.max(0,remain)/60)).padStart(2,'0')+':'+pad(Math.max(0,remain)%60);
+  $('#trainBar').style.width=total?Math.max(0,Math.min(100,remain/total*100))+'%':'0';
+}
+function startCourse(c){
+  if(trainRunning){clearInterval(trainTid);trainRunning=false;}
+  curCourse=c;curIdx=0;totalElapsed=0;
+  $('#trainStart').textContent='暂停';
+  renderCourseList();
+  loadStep();
+  trainRunning=true;
+  clearInterval(trainTid);
+  trainTid=setInterval(trainTick,1000);
+  speak('开始课程，'+c.name);
+}
+function trainTick(){
+  if(!trainRunning||!curCourse)return;
+  remain--;totalElapsed++;
+  renderTrainClock();
+  if(remain<=0)nextStep();
+}
+function nextStep(){
+  if(!curCourse)return;
+  curIdx++;
+  if(curIdx>=curCourse.items.length){finishTrain();return;}
+  loadStep();
+}
+function pauseTrain(){
+  if(!curCourse)return;
+  if(trainRunning){
+    clearInterval(trainTid);trainRunning=false;$('#trainStart').textContent='继续';
+  }else{
+    trainRunning=true;$('#trainStart').textContent='暂停';
+    clearInterval(trainTid);trainTid=setInterval(trainTick,1000);
+  }
+}
+function stopTrain(){
+  if(!curCourse)return;
+  clearInterval(trainTid);trainRunning=false;
+  const mins=Math.max(1,Math.round(totalElapsed/60));
+  if(totalElapsed>=10){
+    const l=todayLog();l.exerciseMin+=mins;save();renderAll();
+    toast('已记录 '+mins+' 分钟运动');
+  }
+  curCourse=null;curIdx=0;totalElapsed=0;
+  $('#trainStart').textContent='开始';
+  $('#trainName').textContent='先选一节课';
+  $('#trainReps').textContent='';$('#trainTip').textContent='';
+  $('#trainClock').textContent='00:00';$('#trainBar').style.width='0';
+  $('#trainStep').textContent='';
+  renderCourseList();
+  speak('训练结束');
+}
+function finishTrain(){
+  clearInterval(trainTid);trainRunning=false;
+  const mins=Math.max(1,Math.round(totalElapsed/60));
+  const l=todayLog();l.exerciseMin+=mins;save();renderAll();
+  toast('课程完成，已记录 '+mins+' 分钟');
+  speak('训练完成，做得不错');
+  curCourse=null;curIdx=0;totalElapsed=0;
+  $('#trainStart').textContent='开始';
+  $('#trainName').textContent='训练完成';
+  $('#trainReps').textContent='去今日页看看打卡';
+  $('#trainTip').textContent='喝水、拉伸，别马上坐下';
+  $('#trainClock').textContent='00:00';$('#trainBar').style.width='100%';
+  renderCourseList();
+}
+$('#trainStart').onclick=()=>{
+  if(!curCourse){toast('先选一节课');return;}
+  pauseTrain();
+};
+$('#trainSkip').onclick=()=>{
+  if(!curCourse){toast('先选课');return;}
+  nextStep();
+};
+$('#trainStop').onclick=()=>{
+  if(!curCourse){toast('没有进行中的训练');return;}
+  if(confirm('结束当前训练并记录已练时间？'))stopTrain();
+};
+
+/* 蓝牙心率 */
+let hrDevice=null,hrChar=null,currentHR=null,hrSource='';
+function renderHR(){
+  $('#hrVal').textContent=currentHR||'--';
+  $('#trainHR').textContent=currentHR||'--';
+  if(!currentHR){
+    $('#hrHint').textContent='未收到心率。连手表或手动填一个数。';
+    return;
+  }
+  const maxHR=220-S.profile.age;
+  const low=Math.round(maxHR*0.5),high=Math.round(maxHR*0.7),danger=Math.round(maxHR*0.85);
+  let txt='心率 '+currentHR+' 次/分（'+hrSource+'）。大体重初期建议约 '+low+'–'+high+'。';
+  if(currentHR>=danger)txt+=' 已偏高，放慢或停下休息。';
+  else if(currentHR>=high)txt+=' 接近上限，注意放慢。';
+  else if(currentHR>=low)txt+=' 强度合适，能说话不喘即可。';
+  else txt+=' 低于运动区间，可能是静息/还没热身；开始动起来后会慢慢升。';
+  $('#hrHint').textContent=txt;
+  if(currentHR>=danger&&Date.now()-lastHRWarn>30000){
+    lastHRWarn=Date.now();
+    speak('心率偏高，请放慢或休息');
+    toast('心率偏高，放慢节奏');
+  }
+}
+async function connectHR(){
+  if(!navigator.bluetooth){
+    toast('当前浏览器不支持蓝牙，请用安卓 Edge/Chrome 的 HTTPS 或 127.0.0.1 页面');
+    return;
+  }
+  try{
+    $('#hrStatus').textContent='连接中…';
+    let dev=null;
+    if(navigator.bluetooth.getDevices){
+      try{
+        const known=await navigator.bluetooth.getDevices();
+        dev=known.find(d=>/OPPO|Watch/i.test(d.name||''));
+      }catch(e){}
+    }
+    hrDevice=dev||await navigator.bluetooth.requestDevice({
+      acceptAllDevices:true,
+      optionalServices:['heart_rate']
+    });
+    hrDevice.addEventListener('gattserverdisconnected',()=>{
+      $('#hrStatus').textContent='已断开';
+      hrChar=null;
+    });
+    const server=await hrDevice.gatt.connect();
+    const service=await server.getPrimaryService('heart_rate');
+    hrChar=await service.getCharacteristic('heart_rate_measurement');
+    await hrChar.startNotifications();
+    hrChar.addEventListener('characteristicvaluechanged',onHR);
+    $('#hrStatus').textContent='已连接 '+(hrDevice.name||'手表');
+    hrSource='蓝牙';
+    toast('心率已连接');
+  }catch(err){
+    $('#hrStatus').textContent='未连接';
+    toast('连接失败：'+(err.message||'手表不支持心率广播'));
+  }
+}
+function onHR(e){
+  const v=e.target.value;
+  const flags=v.getUint8(0);
+  let hr;
+  if(flags&0x01)hr=v.getUint16(1,true);else hr=v.getUint8(1);
+  if(hr>30&&hr<240){currentHR=hr;hrSource='蓝牙';renderHR();}
+}
+$('#hrConnect').onclick=connectHR;
+$('#hrDisconnect').onclick=()=>{
+  try{if(hrDevice&&hrDevice.gatt.connected)hrDevice.gatt.disconnect();}catch(e){}
+  $('#hrStatus').textContent='未连接';hrChar=null;
+};
+$('#hrManualSave').onclick=()=>{
+  const v=parseInt($('#hrManual').value);
+  if(!v||v<40||v>220){toast('请输入 40–220 的心率');return;}
+  currentHR=v;hrSource='手动';renderHR();$('#hrManual').value='';toast('已使用手动心率');
+};
+
+function renderData(){
+  $('#sex').value=S.profile.sex;
+  $('#age').value=S.profile.age;
+  $('#height').value=S.profile.height;
+  $('#weight').value=S.profile.weight;
+  $('#waist').value=S.profile.waist||'';
+  renderPlan();
+}
+function renderPlan(){
+  const c=calc();
+  $('#planCard').innerHTML=
+  '<div class="card-h">你的规划 <span class="mini">随数据自动更新</span></div>'+
+  '<div class="kv"><span>BMI</span><b>'+c.bmi.toFixed(1)+'</b></div>'+
+  '<div class="kv"><span>基础代谢 BMR</span><b>'+c.bmr+' 千卡</b></div>'+
+  '<div class="kv"><span>日常消耗（含轻度活动）</span><b>'+c.tdee+' 千卡</b></div>'+
+  '<div class="kv"><span>每日热量目标</span><b>'+c.kcal+' 千卡</b></div>'+
+  '<div class="kv"><span>蛋白质建议</span><b>'+c.protein+' g/天</b></div>'+
+  '<div class="kv"><span>饮水目标</span><b>'+c.water+' ml（'+c.cups+' 杯）</b></div>'+
+  '<div class="kv"><span>运动目标</span><b>'+c.moveMin+' 分钟/天</b></div>'+
+  '<div class="kv"><span>3 个月阶段目标</span><b>'+c.stageW+' kg</b></div>'+
+  '<div class="kv"><span>预计用时</span><b>约 '+c.weeks+' 周</b></div>'+
+  '<p class="tip">BMI 24 对应体重约 '+c.ideal+' kg，作为长期方向。每周减 0.5–1 kg 即可，每日不要低于 1600 千卡。跟练优先选「低冲击」课程，臂力棒低档慢做。</p>';
+}
+$('#saveProfile').onclick=()=>{
+  const p=S.profile;
+  p.sex=$('#sex').value;
+  const a=+$('#age').value,h=+$('#height').value,w=+$('#weight').value,wa=+$('#waist').value;
+  if(a>0)p.age=a;
+  if(h>0)p.height=h;
+  if(w>0)p.weight=w;
+  p.waist=wa>0?wa:0;
+  const l=todayLog();
+  if(w>0)l.weight=w;
+  if(wa>0)l.waist=wa;
+  save();renderAll();toast('已保存并重新规划');
+};
+
+function renderTrend(){
+  const keys=Object.keys(S.logs).filter(k=>S.logs[k].weight).sort();
+  const recent=keys.slice(-14);
+  if(recent.length){
+    const ws=recent.map(k=>S.logs[k].weight);
+    const mx=Math.max.apply(null,ws)+1,mn=Math.min.apply(null,ws)-1;
+    $('#trendBox').innerHTML=recent.map(k=>{
+      const w=S.logs[k].weight,pct=Math.max(10,(w-mn)/(mx-mn)*100);
+      return '<div class="tr-row"><span class="tr-d">'+k.slice(5)+'</span><div class="tr-bar"><i style="width:'+pct+'%"></i></div><span class="tr-w">'+w.toFixed(1)+'</span></div>';
+    }).join('');
+    const f=ws[0],last=ws[ws.length-1];
+    $('#trendMini').textContent='近'+recent.length+'次：'+f.toFixed(1)+' → '+last.toFixed(1)+'（'+(last-f>=0?'+':'')+(last-f).toFixed(1)+'kg）';
+  }else{
+    $('#trendBox').innerHTML='<div class="empty">还没有体重记录，去「今日」记一次</div>';
+    $('#trendMini').textContent='';
+  }
+  let done=0,total=0,rows='';
+  const t=MANUAL.length+3;
+  for(let i=6;i>=0;i--){
+    const d=new Date();d.setDate(d.getDate()-i);
+    const k=fd(d),l=S.logs[k];
+    let dn=0;
+    if(l){
+      dn=l.checks.filter(x=>MANUAL.some(m=>m.id===x)).length;
+      const a=autoDone(l);
+      dn+=(a.water?1:0)+(a.move?1:0)+(a.weigh?1:0);
+    }
+    done+=dn;total+=t;
+    const p=Math.round(dn/t*100);
+    rows+='<div class="tr-row"><span class="tr-d">'+(d.getMonth()+1)+'/'+d.getDate()+'</span><div class="tr-bar"><i style="width:'+p+'%"></i></div><span class="tr-w">'+p+'%</span></div>';
+  }
+  const rate=total?Math.round(done/total*100):0;
+  $('#rateMini').textContent=rate+'%';
+  $('#rateBar').style.width=rate+'%';
+  $('#rateList').innerHTML=rows;
+}
+
+function renderAll(){renderToday();renderData();renderTrend();renderCourseList();renderHR();}
+document.querySelectorAll('.tabbar div').forEach(el=>{
+  el.onclick=()=>{
+    document.querySelectorAll('.tabbar div').forEach(x=>x.classList.remove('on'));
+    el.classList.add('on');
+    const t=el.dataset.tab;
+    $('#tab-today').style.display=t==='today'?'':'none';
+    $('#tab-train').style.display=t==='train'?'':'none';
+    $('#tab-data').style.display=t==='data'?'':'none';
+    $('#tab-trend').style.display=t==='trend'?'':'none';
+    if(t==='trend')renderTrend();
+  };
+});
+$('#clearAll').onclick=()=>{
+  if(confirm('确定清空所有数据？')){localStorage.removeItem(LS);S=load();renderAll();toast('已清空');}
+};
+
+renderAll();
+renderTimer();
+</script>
+</body>
+</html>
